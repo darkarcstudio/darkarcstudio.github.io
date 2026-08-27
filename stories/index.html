@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Stories — DarkArc Studios</title>
+
+<meta name="description" content="Discover novels, light novels, novellas, short stories, screenplays, scripts, manga scripts, documentaries and more at DarkArc Studios.">
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+.library-page {
+    padding: 145px 5vw 100px;
+}
+
+.library-top {
+    max-width: 1100px;
+    margin-bottom: 55px;
+}
+
+.library-top h1 {
+    margin-top: 18px;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: .95;
+    letter-spacing: -3px;
+}
+
+.library-top h1 span {
+    color: var(--purple2);
+}
+
+.library-top p {
+    max-width: 650px;
+    color: var(--muted);
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.filter {
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.015);
+    color: var(--muted);
+    padding: 10px 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: .2s ease;
+}
+
+.filter:hover,
+.filter.active {
+    color: white;
+    border-color: var(--purple);
+    background: rgba(155,77,255,.12);
+    box-shadow: 0 0 18px rgba(155,77,255,.12);
+}
+
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.story-card-library {
+    position: relative;
+    min-height: 390px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.story-card-library:hover {
+    transform: translateY(-5px);
+    border-color: rgba(199,125,255,.55);
+    box-shadow: 0 12px 35px rgba(0,0,0,.4);
+}
+
+.story-art {
+    height: 235px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 65% 35%, rgba(199,125,255,.30), transparent 25%),
+        radial-gradient(circle at 25% 70%, rgba(71,47,160,.25), transparent 35%),
+        linear-gradient(135deg, #0d0919, #171024);
+}
+
+.story-art::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(170,100,255,.12);
+    box-shadow: 0 0 80px rgba(155,77,255,.35);
+}
+
+.story-art::after {
+    content: "✦";
+    position: absolute;
+    color: rgba(255,255,255,.12);
+    font-size: 130px;
+    font-family: Georgia, serif;
+}
+
+.story-symbol {
+    position: relative;
+    z-index: 2;
+    font-family: "Orbitron", sans-serif;
+    font-size: 28px;
+    color: rgba(255,255,255,.7);
+}
+
+.story-type {
+    position: absolute;
+    z-index: 3;
+    top: 14px;
+    left: 14px;
+    padding: 6px 9px;
+    background: rgba(5,5,7,.78);
+    border: 1px solid var(--line);
+    color: var(--purple2);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.story-info {
+    padding: 19px;
+}
+
+.story-info h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 16px;
+    letter-spacing: .3px;
+}
+
+.story-info p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+    min-height: 36px;
+}
+
+.story-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 17px;
+}
+
+.story-tags {
+    color: #80798c;
+    font-size: 9px;
+}
+
+.read-link {
+    color: var(--purple2);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.library-empty {
+    grid-column: 1 / -1;
+    min-height: 280px;
+    border: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.library-empty strong {
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.library-empty p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+@media(max-width:1000px) {
+    .story-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .library-page {
+        padding: 120px 20px 70px;
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+<a href="../index.html" class="logo">
+<span class="logo-mark">D</span>
+<span class="logo-text">DARKARC <small>STUDIOS</small></span>
+</a>
+
+<nav class="main-nav">
+<a href="../stories/index.html">Stories</a>
+<a href="../guides/index.html">Write</a>
+<a href="../resources/index.html">Resources</a>
+<a href="../tools/index.html">Tools</a>
+</nav>
+
+<a href="../index.html" class="header-button">Home</a>
+
+</header>
+
+
+<main>
+
+<section class="library-page">
+
+<div class="library-top">
+
+<div class="section-label">DARKARC LIBRARY</div>
+
+<h1>
+DISCOVER<br>
+<span>STORIES.</span>
+</h1>
+
+<p>
+Novels, light novels, novellas, short stories, screenplays,
+series scripts, manga scripts, documentaries, poetry and more.
+Explore stories from DarkArc Studios.
+</p>
+
+</div>
+
+
+<div class="filters">
+
+<button class="filter active" data-filter="all">ALL</button>
+
+<button class="filter" data-filter="novel">NOVELS</button>
+
+<button class="filter" data-filter="light-novel">LIGHT NOVELS</button>
+
+<button class="filter" data-filter="novella">NOVELLAS</button>
+
+<button class="filter" data-filter="short-story">SHORT STORIES</button>
+
+<button class="filter" data-filter="screenplay">SCREENPLAYS</button>
+
+<button class="filter" data-filter="series">TV / SERIES</button>
+
+<button class="filter" data-filter="manga">MANGA</button>
+
+<button class="filter" data-filter="documentary">DOCUMENTARY</button>
+
+<button class="filter" data-filter="poetry">POETRY</button>
+
+</div>
+
+
+<div class="story-grid">
+
+
+<!-- TEMPORARY PLACEHOLDER 1 -->
+
+<article class="story-card-library" data-type="novel">
+
+<div class="story-art">
+<div class="story-type">NOVEL</div>
+<div class="story-symbol">01</div>
+</div>
+
+<div class="story-info">
+
+<h2>YOUR NOVEL</h2>
+
+<p>
+Your story description will appear here.
+</p>
+
+<div class="story-meta">
+<span class="story-tags">YOUR GENRE</span>
+<a class="read-link" href="#">OPEN →</a>
+</div>
+
+</div>
+
+</article>
+
+
+<!-- TEMPORARY PLACEHOLDER 2 -->
+
+<article class="story-card-library" data-type="light-novel">
+
+<div class="story-art">
+<div class="story-type">LIGHT NOVEL</div>
+<div class="story-symbol">02</div>
+</div>
+
+<div class="story-info">
+
+<h2>YOUR LIGHT NOVEL</h2>
+
+<p>
+Your story description will appear here.
+</p>
+
+<div class="story-meta">
+<span class="story-tags">YOUR GENRE</span>
+<a class="read-link" href="#">OPEN →</a>
+</div>
+
+</div>
+
+</article>
+
+
+<!-- TEMPORARY PLACEHOLDER 3 -->
+
+<article class="story-card-library" data-type="short-story">
+
+<div class="story-art">
+<div class="story-type">SHORT STORY</div>
+<div class="story-symbol">03</div>
+</div>
+
+<div class="story-info">
+
+<h2>YOUR SHORT STORY</h2>
+
+<p>
+Your story description will appear here.
+</p>
+
+<div class="story-meta">
+<span class="story-tags">YOUR GENRE</span>
+<a class="read-link" href="#">OPEN →</a>
+</div>
+
+</div>
+
+</article>
+
+
+<!-- TEMPORARY PLACEHOLDER 4 -->
+
+<article class="story-card-library" data-type="screenplay">
+
+<div class="story-art">
+<div class="story-type">SCREENPLAY</div>
+<div class="story-symbol">04</div>
+</div>
+
+<div class="story-info">
+
+<h2>YOUR SCREENPLAY</h2>
+
+<p>
+Your screenplay description will appear here.
+</p>
+
+<div class="story-meta">
+<span class="story-tags">YOUR GENRE</span>
+<a class="read-link" href="#">OPEN →</a>
+</div>
+
+</div>
+
+</article>
+
+
+<div class="library-empty">
+
+<strong>MORE WORLDS ARE COMING.</strong>
+
+<p>
+Your DarkArc collection will appear here as we add your stories.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="footer-brand">
+
+<div class="logo-text">
+DARKARC <small>STUDIOS</small>
+</div>
+
+<p>Create. Write. Discover.</p>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 DarkArc Studios. All rights reserved.
+</div>
+
+</footer>
+
+
+<script>
+
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".story-card-library");
+
+filters.forEach(filter => {
+
+    filter.addEventListener("click", () => {
+
+        filters.forEach(item => item.classList.remove("active"));
+
+        filter.classList.add("active");
+
+        const selected = filter.dataset.filter;
+
+        cards.forEach(card => {
+
+            if (selected === "all" || card.dataset.type === selected) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

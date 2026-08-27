@@ -1,0 +1,1556 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>DarkArc Studios — Stories, Writing & Creative Resources</title>
+
+<meta name="theme-color" content="#050507"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description"
+content="DarkArc Studios — discover stories, learn writing, find free creative resources, use writing tools and explore ways to earn as a writer.">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* =========================================
+   DARKARC HOMEPAGE
+========================================= */
+
+.home {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.darkarc-hero {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        130px 8vw
+        100px;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle at 72% 42%,
+            rgba(154,70,255,.22),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 88% 75%,
+            rgba(255,50,210,.12),
+            transparent 22%
+        ),
+
+        linear-gradient(
+            120deg,
+            #030305 0%,
+            #080510 55%,
+            #100617 100%
+        );
+
+}
+
+
+/* Anime-style atmospheric glow */
+
+.darkarc-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    right: -180px;
+    top: 100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(181,105,255,.24),
+            rgba(105,40,190,.08) 40%,
+            transparent 70%
+        );
+
+    filter: blur(8px);
+
+    animation:
+        heroGlow 6s ease-in-out infinite;
+
+}
+
+
+@keyframes heroGlow {
+
+    0%,100% {
+        transform: scale(1);
+        opacity: .8;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 1;
+    }
+
+}
+
+
+/* Grid atmosphere */
+
+.darkarc-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(180,100,255,.035) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(180,100,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        65px 65px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 90%
+        );
+
+}
+
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    max-width: 850px;
+
+}
+
+
+.hero-kicker {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-kicker::before {
+
+    content: "";
+
+    width: 35px;
+
+    height: 1px;
+
+    background: var(--purple2);
+
+    box-shadow:
+        0 0 10px var(--purple);
+
+}
+
+
+.darkarc-hero h1 {
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size:
+        clamp(
+            55px,
+            9vw,
+            125px
+        );
+
+    line-height: .84;
+
+    letter-spacing: -7px;
+
+    font-weight: 800;
+
+}
+
+
+.darkarc-hero h1 .solid {
+
+    color: white;
+
+}
+
+
+.darkarc-hero h1 .arc {
+
+    color: transparent;
+
+    -webkit-text-stroke:
+        1px var(--purple2);
+
+    text-shadow:
+        0 0 25px rgba(155,77,255,.35);
+
+}
+
+
+.hero-tagline {
+
+    max-width: 600px;
+
+    margin-top: 35px;
+
+    color: #aaa5b4;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+}
+
+
+.hero-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 35px;
+
+}
+
+
+.hero-status {
+
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 8vw;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #625d69;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+}
+
+
+.status-dot {
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #9bffcb;
+
+    box-shadow:
+        0 0 12px #9bffcb;
+
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.home-intro {
+
+    padding:
+        130px 8vw;
+
+    border-top:
+        1px solid var(--line);
+
+    background:
+        #050507;
+
+}
+
+
+.intro-label {
+
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+}
+
+
+.home-intro h2 {
+
+    max-width: 900px;
+
+    margin-top: 22px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size:
+        clamp(
+            35px,
+            5vw,
+            70px
+        );
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+}
+
+
+.home-intro h2 span {
+
+    color: var(--purple2);
+
+}
+
+
+.home-intro p {
+
+    max-width: 700px;
+
+    margin-top: 30px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+}
+
+
+/* =========================================
+   MAIN DESTINATIONS
+========================================= */
+
+.destination-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    border-top:
+        1px solid var(--line);
+
+}
+
+
+.destination {
+
+    min-height: 440px;
+
+    position: relative;
+
+    padding: 45px;
+
+    border-right:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(155,77,255,.035),
+            transparent 55%
+        );
+
+    transition:
+        transform .35s ease,
+        background .35s ease,
+        border-color .35s ease;
+
+}
+
+
+.destination:nth-child(even) {
+
+    border-right: none;
+
+}
+
+
+.destination:hover {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(155,77,255,.10),
+            rgba(255,70,215,.025)
+        );
+
+    border-color:
+        rgba(199,125,255,.45);
+
+}
+
+
+.destination::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    right: -100px;
+    top: -100px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(155,77,255,.09);
+
+    filter:
+        blur(35px);
+
+    transition:
+        .35s ease;
+
+}
+
+
+.destination:hover::before {
+
+    background:
+        rgba(155,77,255,.18);
+
+}
+
+
+.destination-number {
+
+    position: absolute;
+
+    top: 28px;
+
+    right: 30px;
+
+    color:
+        rgba(199,125,255,.22);
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size: 9px;
+
+}
+
+
+.destination-icon {
+
+    font-size: 32px;
+
+    color:
+        var(--purple2);
+
+    text-shadow:
+        0 0 18px
+        rgba(155,77,255,.7);
+
+}
+
+
+.destination h3 {
+
+    margin-top: 28px;
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size: 28px;
+
+}
+
+
+.destination p {
+
+    max-width: 480px;
+
+    margin-top: 12px;
+
+    color:
+        var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+.destination-link {
+
+    position: absolute;
+
+    left: 45px;
+
+    bottom: 40px;
+
+    color:
+        var(--purple2);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================
+   FEATURE STRIP
+========================================= */
+
+.feature-strip {
+
+    padding:
+        110px 8vw;
+
+    background:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(155,77,255,.10),
+            transparent 35%
+        ),
+
+        var(--panel);
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.feature-strip-top {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        end;
+
+    gap: 30px;
+
+}
+
+
+.feature-strip h2 {
+
+    margin-top: 20px;
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size:
+        clamp(
+            35px,
+            4vw,
+            55px
+        );
+
+    line-height: 1;
+
+}
+
+
+.feature-strip h2 span {
+
+    color:
+        var(--purple2);
+
+}
+
+
+.feature-strip-top p {
+
+    max-width: 350px;
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+.feature-links {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    margin-top: 55px;
+
+    border-top:
+        1px solid var(--line);
+
+    border-left:
+        1px solid var(--line);
+
+}
+
+
+.feature-link {
+
+    min-height: 170px;
+
+    padding: 25px;
+
+    border-right:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+
+    transition: .25s ease;
+
+}
+
+
+.feature-link:hover {
+
+    background:
+        rgba(155,77,255,.07);
+
+}
+
+
+.feature-link-number {
+
+    color:
+        var(--purple2);
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size: 8px;
+
+}
+
+
+.feature-link h3 {
+
+    margin-top: 25px;
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size: 14px;
+
+}
+
+
+.feature-link p {
+
+    margin-top: 7px;
+
+    color:
+        #77717f;
+
+    font-size: 10px;
+
+}
+
+
+/* =========================================
+   SEARCH CTA
+========================================= */
+
+.search-cta {
+
+    position: relative;
+
+    padding:
+        130px 8vw;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.search-cta::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(155,77,255,.14),
+            transparent 65%
+        );
+
+}
+
+
+.search-cta-content {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+.search-cta h2 {
+
+    margin-top: 18px;
+
+    font-family:
+        "Orbitron",
+        sans-serif;
+
+    font-size:
+        clamp(
+            35px,
+            5vw,
+            65px
+        );
+
+    line-height: 1;
+
+}
+
+
+.search-cta h2 span {
+
+    color:
+        var(--purple2);
+
+}
+
+
+.search-cta p {
+
+    max-width: 550px;
+
+    margin:
+        22px auto 30px;
+
+    color:
+        var(--muted);
+
+    font-size: 13px;
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:800px) {
+
+    .darkarc-hero {
+
+        padding:
+            125px 25px 100px;
+
+    }
+
+    .darkarc-hero h1 {
+
+        font-size: 55px;
+
+        letter-spacing: -4px;
+
+    }
+
+    .hero-tagline {
+
+        font-size: 14px;
+
+    }
+
+    .hero-status {
+
+        left: 25px;
+
+    }
+
+    .home-intro {
+
+        padding:
+            90px 25px;
+
+    }
+
+    .destination-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .destination {
+
+        border-right:
+            none !important;
+
+    }
+
+    .feature-strip {
+
+        padding:
+            90px 25px;
+
+    }
+
+    .feature-strip-top {
+
+        display: block;
+
+    }
+
+    .feature-strip-top p {
+
+        margin-top: 20px;
+
+    }
+
+    .feature-links {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+    .search-cta {
+
+        padding:
+            90px 25px;
+
+    }
+
+}
+
+@media(max-width:500px) {
+
+    .feature-links {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .destination {
+
+        min-height: 390px;
+
+        padding: 30px;
+
+    }
+
+    .destination-link {
+
+        left: 30px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body class="home">
+
+
+<header class="site-header">
+
+
+<a href="index.html"
+class="logo">
+
+<span class="logo-mark">
+D
+</span>
+
+<span class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</span>
+
+</a>
+
+
+<nav class="main-nav">
+
+<a href="stories/index.html">
+Stories
+</a>
+
+<a href="guides/index.html">
+Write
+</a>
+
+<a href="earn/index.html">
+Earn
+</a>
+
+<a href="resources/index.html">
+Resources
+</a>
+
+<a href="tools/index.html">
+Tools
+</a>
+
+</nav>
+
+
+<a href="search/index.html"
+class="header-button">
+
+Search
+
+</a>
+
+
+</header>
+
+
+
+<main>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="darkarc-hero">
+
+
+<div class="hero-content">
+
+
+<div class="hero-kicker">
+
+CREATIVE ARCHIVE · WRITER'S HUB
+
+</div>
+
+
+<h1>
+
+<span class="solid">
+DARK
+</span>
+
+<br>
+
+<span class="arc">
+ARC
+</span>
+
+</h1>
+
+
+<p class="hero-tagline">
+
+Stories to discover.
+Knowledge to learn.
+Tools to create.
+Resources to explore.
+
+Welcome to DarkArc Studios —
+a creative home for writers,
+storytellers and curious minds.
+
+</p>
+
+
+<div class="hero-actions">
+
+
+<a href="stories/index.html"
+class="primary-button">
+
+ENTER THE STORIES →
+
+</a>
+
+
+<a href="guides/index.html"
+class="secondary-button">
+
+START WRITING
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+<div class="hero-status">
+
+<span class="status-dot"></span>
+
+DARKARC SYSTEM ONLINE
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     INTRO
+===================================== -->
+
+<section class="home-intro">
+
+
+<div class="intro-label">
+01 — THE IDEA
+</div>
+
+
+<h2>
+
+A PLACE FOR PEOPLE WHO
+<span>CREATE WORLDS.</span>
+
+</h2>
+
+
+<p>
+
+DarkArc Studios brings stories, writing knowledge,
+creative resources and practical tools together
+in one place.
+
+Whether you're reading a story, learning how to
+write one, looking for free creative resources,
+or trying to turn your writing into income —
+there's something here for you.
+
+</p>
+
+
+</section>
+
+
+
+<!-- =====================================
+     MAIN DESTINATIONS
+===================================== -->
+
+<section class="destination-grid">
+
+
+<article class="destination">
+
+<span class="destination-number">
+01
+</span>
+
+<div class="destination-icon">
+✦
+</div>
+
+<h3>
+STORIES
+</h3>
+
+<p>
+
+Enter the DarkArc library.
+Discover novels, light novels,
+short stories, screenplays,
+manga scripts and more.
+
+</p>
+
+<a href="stories/index.html"
+class="destination-link">
+
+EXPLORE STORIES →
+
+</a>
+
+</article>
+
+
+
+<article class="destination">
+
+<span class="destination-number">
+02
+</span>
+
+<div class="destination-icon">
+✎
+</div>
+
+<h3>
+WRITE
+</h3>
+
+<p>
+
+Learn the craft of storytelling.
+Explore guides for novels,
+screenplays, light novels,
+documentaries and more.
+
+</p>
+
+<a href="guides/index.html"
+class="destination-link">
+
+ENTER WRITER'S ROOM →
+
+</a>
+
+</article>
+
+
+
+<article class="destination">
+
+<span class="destination-number">
+03
+</span>
+
+<div class="destination-icon">
+◇
+</div>
+
+<h3>
+EARN
+</h3>
+
+<p>
+
+Learn how writers can build
+income through freelancing,
+publishing and creative work.
+
+</p>
+
+<a href="earn/index.html"
+class="destination-link">
+
+EXPLORE WAYS TO EARN →
+
+</a>
+
+</article>
+
+
+
+<article class="destination">
+
+<span class="destination-number">
+04
+</span>
+
+<div class="destination-icon">
+↗
+</div>
+
+<h3>
+RESOURCES
+</h3>
+
+<p>
+
+Find useful external websites,
+free services and resources
+for writers and creators.
+
+</p>
+
+<a href="resources/index.html"
+class="destination-link">
+
+OPEN RESOURCE ARCHIVE →
+
+</a>
+
+</article>
+
+
+</section>
+
+
+
+<!-- =====================================
+     TOOLS
+===================================== -->
+
+<section class="feature-strip">
+
+
+<div class="feature-strip-top">
+
+
+<div>
+
+<div class="intro-label">
+02 — CREATOR SYSTEM
+</div>
+
+<h2>
+
+TOOLS FOR
+<span>CREATORS.</span>
+
+</h2>
+
+</div>
+
+
+<p>
+
+Simple browser-based tools designed
+to help when your imagination gets stuck.
+
+</p>
+
+
+</div>
+
+
+
+<div class="feature-links">
+
+
+<a href="tools/index.html"
+class="feature-link">
+
+<div class="feature-link-number">
+01
+</div>
+
+<h3>
+STORY IDEAS
+</h3>
+
+<p>
+Generate unexpected story concepts.
+</p>
+
+</a>
+
+
+<a href="tools/index.html"
+class="feature-link">
+
+<div class="feature-link-number">
+02
+</div>
+
+<h3>
+CHARACTERS
+</h3>
+
+<p>
+Create character starting points.
+</p>
+
+</a>
+
+
+<a href="tools/index.html"
+class="feature-link">
+
+<div class="feature-link-number">
+03
+</div>
+
+<h3>
+WRITING PROMPTS
+</h3>
+
+<p>
+Break through creative blocks.
+</p>
+
+</a>
+
+
+<a href="tools/index.html"
+class="feature-link">
+
+<div class="feature-link-number">
+04
+</div>
+
+<h3>
+WORD COUNTER
+</h3>
+
+<p>
+Track your writing instantly.
+</p>
+
+</a>
+
+
+</div>
+
+
+<div style="margin-top:35px;">
+
+<a href="tools/index.html"
+class="primary-button">
+
+VIEW ALL TOOLS →
+
+</a>
+
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     SEARCH
+===================================== -->
+
+<section class="search-cta">
+
+
+<div class="search-cta-content">
+
+
+<div class="intro-label">
+03 — EXPLORE THE ARCHIVE
+</div>
+
+
+<h2>
+
+WHAT ARE YOU
+<span>LOOKING FOR?</span>
+
+</h2>
+
+
+<p>
+
+Search DarkArc for stories, writing guides,
+resources, tools and creative knowledge.
+
+</p>
+
+
+<a href="search/index.html"
+class="primary-button">
+
+SEARCH DARKARC →
+
+</a>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+
+<div class="footer-brand">
+
+
+<div class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</div>
+
+
+<p>
+Create. Write. Discover.
+</p>
+
+
+</div>
+
+
+
+<div class="footer-links">
+
+
+<div>
+
+<span>
+EXPLORE
+</span>
+
+<a href="stories/index.html">
+Stories
+</a>
+
+<a href="guides/index.html">
+Write
+</a>
+
+<a href="earn/index.html">
+Earn
+</a>
+
+</div>
+
+
+<div>
+
+<span>
+DISCOVER
+</span>
+
+<a href="resources/index.html">
+Resources
+</a>
+
+<a href="tools/index.html">
+Tools
+</a>
+
+<a href="search/index.html">
+Search
+</a>
+
+</div>
+
+
+</div>
+
+
+
+<div class="footer-bottom">
+
+© 2026 DarkArc Studios.
+All rights reserved.
+
+</div>
+
+
+</footer>
+
+
+
+</body>
+
+</html>
+
+

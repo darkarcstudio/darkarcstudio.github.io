@@ -1,0 +1,554 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Chapter One — DarkArc Studios</title>
+
+<meta name="description"
+content="Read DarkArc Studios stories online.">
+
+<link rel="stylesheet"
+href="../../css/style.css">
+
+<style>
+
+.reader-page {
+    min-height: 100vh;
+    padding-top: 78px;
+}
+
+.reader-top {
+    position: sticky;
+    top: 78px;
+    z-index: 50;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 13px 6vw;
+
+    background: rgba(5,5,7,.90);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--line);
+}
+
+.reader-story {
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.reader-controls {
+    display: flex;
+    gap: 7px;
+}
+
+.reader-control {
+
+    width: 34px;
+    height: 30px;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+
+    color: var(--muted);
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: .2s ease;
+}
+
+.reader-control:hover {
+
+    color: white;
+
+    border-color: var(--purple);
+
+    background: rgba(155,77,255,.08);
+
+}
+
+.progress-container {
+
+    position: fixed;
+
+    top: 78px;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 2px;
+
+    z-index: 100;
+
+    background: transparent;
+
+}
+
+.progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--purple),
+        var(--pink)
+    );
+
+    box-shadow:
+        0 0 10px var(--purple);
+
+}
+
+.chapter-header {
+
+    max-width: 850px;
+
+    margin: 100px auto 70px;
+
+    padding: 0 30px;
+
+    text-align: center;
+
+}
+
+.chapter-label {
+
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+}
+
+.chapter-header h1 {
+
+    margin-top: 20px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: clamp(35px, 5vw, 60px);
+
+    line-height: 1;
+
+    letter-spacing: -2px;
+
+}
+
+.chapter-header p {
+
+    color: var(--muted);
+
+    margin-top: 18px;
+
+    font-size: 12px;
+
+}
+
+.reader-content {
+
+    max-width: 760px;
+
+    margin: auto;
+
+    padding: 0 30px 100px;
+
+}
+
+.reader-content p {
+
+    color: #d2ceda;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 20px;
+
+    line-height: 1.95;
+
+    margin-bottom: 30px;
+
+}
+
+.reader-content p:first-of-type::first-letter {
+
+    float: left;
+
+    font-size: 75px;
+
+    line-height: .75;
+
+    padding-right: 10px;
+
+    color: var(--purple2);
+
+    font-family: Georgia, serif;
+
+}
+
+.reader-divider {
+
+    text-align: center;
+
+    color: var(--purple2);
+
+    font-size: 20px;
+
+    margin: 55px 0;
+
+}
+
+.chapter-navigation {
+
+    max-width: 760px;
+
+    margin: 30px auto 100px;
+
+    padding: 35px 30px;
+
+    border-top: 1px solid var(--line);
+
+    border-bottom: 1px solid var(--line);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+}
+
+.chapter-navigation a {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    transition: .2s ease;
+
+}
+
+.chapter-navigation a:hover {
+
+    color: var(--purple2);
+
+}
+
+@media(max-width:700px) {
+
+    .reader-top {
+
+        top: 70px;
+
+    }
+
+    .progress-container {
+
+        top: 70px;
+
+    }
+
+    .reader-page {
+
+        padding-top: 70px;
+
+    }
+
+    .chapter-header {
+
+        margin-top: 70px;
+
+    }
+
+    .reader-content p {
+
+        font-size: 18px;
+
+        line-height: 1.85;
+
+    }
+
+    .chapter-navigation {
+
+        flex-direction: column;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+<a href="../../index.html" class="logo">
+
+<span class="logo-mark">D</span>
+
+<span class="logo-text">
+
+DARKARC <small>STUDIOS</small>
+
+</span>
+
+</a>
+
+
+<nav class="main-nav">
+
+<a href="../index.html">
+Stories
+</a>
+
+<a href="../../guides/index.html">
+Write
+</a>
+
+<a href="../../resources/index.html">
+Resources
+</a>
+
+<a href="../../tools/index.html">
+Tools
+</a>
+
+</nav>
+
+
+<a
+href="../story-template.html"
+class="header-button">
+
+STORY
+
+</a>
+
+</header>
+
+
+
+<main class="reader-page">
+
+
+<div class="progress-container">
+
+<div
+class="progress-bar"
+id="progressBar">
+</div>
+
+</div>
+
+
+<div class="reader-top">
+
+<div class="reader-story">
+
+YOUR STORY · CHAPTER 01
+
+</div>
+
+
+<div class="reader-controls">
+
+<button
+class="reader-control"
+onclick="changeFont(-1)">
+A-
+</button>
+
+<button
+class="reader-control"
+onclick="changeFont(1)">
+A+
+</button>
+
+</div>
+
+</div>
+
+
+
+<section class="chapter-header">
+
+<div class="chapter-label">
+CHAPTER ONE
+</div>
+
+<h1>
+THE BEGINNING
+</h1>
+
+<p>
+DarkArc Studios · Reading Mode
+</p>
+
+</section>
+
+
+
+<article class="reader-content">
+
+
+<p>
+This is where your actual story will begin.
+The reader page is designed specifically for
+long-form reading, with comfortable typography
+and minimal distractions.
+</p>
+
+
+<p>
+When you provide your story, we will replace
+this sample text with the actual chapter while
+keeping the same reading interface.
+</p>
+
+
+<div class="reader-divider">
+✦
+</div>
+
+
+<p>
+DarkArc Studios can eventually contain novels,
+light novels, short stories, screenplays,
+documentaries, poetry and many other forms
+of creative work.
+</p>
+
+
+<p>
+Every chapter can have its own URL, allowing
+readers to bookmark chapters and allowing
+search engines to discover individual pages
+where appropriate.
+</p>
+
+
+</article>
+
+
+
+<nav class="chapter-navigation">
+
+<a href="../story-template.html">
+← STORY
+</a>
+
+<a href="#">
+NEXT CHAPTER →
+</a>
+
+</nav>
+
+
+</main>
+
+
+
+<footer>
+
+<div class="footer-brand">
+
+<div class="logo-text">
+
+DARKARC <small>STUDIOS</small>
+
+</div>
+
+<p>
+Create. Write. Discover.
+</p>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 DarkArc Studios.
+All rights reserved.
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+window.addEventListener(
+"scroll",
+function() {
+
+    const scrollTop =
+        window.scrollY;
+
+    const docHeight =
+        document.documentElement
+        .scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        (scrollTop / docHeight) * 100;
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        progress + "%";
+
+});
+
+
+let fontSize = 20;
+
+function changeFont(amount) {
+
+    fontSize += amount;
+
+    if (fontSize < 16)
+        fontSize = 16;
+
+    if (fontSize > 28)
+        fontSize = 28;
+
+    document.querySelectorAll(
+        ".reader-content p"
+    ).forEach(function(p) {
+
+        p.style.fontSize =
+            fontSize + "px";
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

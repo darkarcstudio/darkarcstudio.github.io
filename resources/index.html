@@ -1,0 +1,829 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Free Resources — DarkArc Studios</title>
+
+<meta name="description"
+content="A curated directory of free resources, websites and tools for writers and creators.">
+
+<link rel="stylesheet"
+href="../css/style.css">
+
+<style>
+
+.resources-page {
+    padding: 145px 5vw 100px;
+}
+
+.resources-intro {
+    max-width: 850px;
+    margin-bottom: 55px;
+}
+
+.resources-intro h1 {
+    margin-top: 18px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: clamp(42px, 6vw, 78px);
+
+    line-height: .94;
+
+    letter-spacing: -3px;
+}
+
+.resources-intro h1 span {
+    color: var(--purple2);
+
+    text-shadow:
+        0 0 25px rgba(155,77,255,.35);
+}
+
+.resources-intro p {
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+}
+
+
+/* SEARCH */
+
+.resource-search {
+    margin-bottom: 25px;
+}
+
+.resource-search input {
+
+    width: 100%;
+
+    padding: 18px 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+
+    outline: none;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+}
+
+.resource-search input:focus {
+
+    border-color: var(--purple);
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.12);
+
+}
+
+.resource-search input::placeholder {
+    color: #6f6a78;
+}
+
+
+/* FILTERS */
+
+.resource-filters {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 45px;
+
+}
+
+.resource-filter {
+
+    padding: 9px 13px;
+
+    background: transparent;
+
+    border: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-family: inherit;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
+}
+
+.resource-filter:hover,
+.resource-filter.active {
+
+    color: white;
+
+    border-color: var(--purple);
+
+    background:
+        rgba(155,77,255,.12);
+
+}
+
+
+/* RESOURCE GRID */
+
+.resource-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+
+}
+
+.resource-card {
+
+    position: relative;
+
+    min-height: 310px;
+
+    padding: 28px;
+
+    border: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(155,77,255,.045),
+            rgba(255,255,255,.01)
+        );
+
+    transition: .3s ease;
+
+}
+
+.resource-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(199,125,255,.55);
+
+}
+
+.resource-type {
+
+    display: inline-block;
+
+    padding: 6px 9px;
+
+    border: 1px solid var(--line);
+
+    color: var(--purple2);
+
+    font-size: 7px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.resource-icon {
+
+    margin-top: 28px;
+
+    font-size: 30px;
+
+}
+
+.resource-card h2 {
+
+    margin-top: 15px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 17px;
+
+}
+
+.resource-card p {
+
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.resource-link {
+
+    display: inline-block;
+
+    margin-top: 22px;
+
+    color: var(--purple2);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+.free-badge {
+
+    position: absolute;
+
+    right: 20px;
+
+    top: 20px;
+
+    color: #76e6a6;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* NOTICE */
+
+.resource-notice {
+
+    margin-top: 70px;
+
+    padding: 30px;
+
+    border-left: 2px solid var(--purple);
+
+    background:
+        rgba(155,77,255,.045);
+
+}
+
+.resource-notice strong {
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+.resource-notice p {
+
+    max-width: 800px;
+
+    margin-top: 9px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+@media(max-width:950px) {
+
+    .resource-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media(max-width:600px) {
+
+    .resources-page {
+
+        padding:
+            120px 20px 70px;
+
+    }
+
+    .resource-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+
+<a href="../index.html"
+class="logo">
+
+<span class="logo-mark">
+D
+</span>
+
+<span class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</span>
+
+</a>
+
+
+<nav class="main-nav">
+
+<a href="../stories/index.html">
+Stories
+</a>
+
+<a href="../guides/index.html">
+Write
+</a>
+
+<a href="../earn/index.html">
+Earn
+</a>
+
+<a href="../resources/index.html">
+Resources
+</a>
+
+<a href="../tools/index.html">
+Tools
+</a>
+
+</nav>
+
+
+<a href="../index.html"
+class="header-button">
+
+Home
+
+</a>
+
+
+</header>
+
+
+
+<main>
+
+
+<section class="resources-page">
+
+
+<div class="resources-intro">
+
+<div class="section-label">
+DARKARC RESOURCE ARCHIVE
+</div>
+
+
+<h1>
+
+FREE<br>
+
+<span>RESOURCES.</span>
+
+</h1>
+
+
+<p>
+
+A curated collection of useful websites and
+resources for writers and creators. No unnecessary
+paywalls. Just useful places to explore.
+
+</p>
+
+</div>
+
+
+
+<div class="resource-search">
+
+<input
+
+type="search"
+
+id="resourceSearch"
+
+placeholder="Search resources..."
+
+autocomplete="off">
+
+</div>
+
+
+
+<div class="resource-filters">
+
+<button
+class="resource-filter active"
+data-filter="all">
+
+ALL
+
+</button>
+
+<button
+class="resource-filter"
+data-filter="writing">
+
+WRITING
+
+</button>
+
+<button
+class="resource-filter"
+data-filter="ai">
+
+AI / CREATIVE
+
+</button>
+
+<button
+class="resource-filter"
+data-filter="publishing">
+
+PUBLISHING
+
+</button>
+
+<button
+class="resource-filter"
+data-filter="research">
+
+RESEARCH
+
+</button>
+
+<button
+class="resource-filter"
+data-filter="visual">
+
+VISUAL
+
+</button>
+
+</div>
+
+
+
+<div class="resource-grid"
+id="resourceGrid">
+
+
+<!--
+
+RESOURCE TEMPLATE
+
+Duplicate this card whenever
+you want to add a resource.
+
+-->
+
+
+
+<article
+class="resource-card"
+data-type="writing">
+
+<span class="resource-type">
+WRITING
+</span>
+
+<span class="free-badge">
+FREE
+</span>
+
+<div class="resource-icon">
+✎
+</div>
+
+<h2>
+YOUR RESOURCE
+</h2>
+
+<p>
+
+Add a useful free writing website
+here with a short explanation of
+what it does.
+
+</p>
+
+<a
+href="#"
+class="resource-link">
+
+VISIT WEBSITE →
+
+</a>
+
+</article>
+
+
+
+<article
+class="resource-card"
+data-type="ai">
+
+<span class="resource-type">
+AI / CREATIVE
+</span>
+
+<span class="free-badge">
+FREE
+</span>
+
+<div class="resource-icon">
+✦
+</div>
+
+<h2>
+YOUR AI RESOURCE
+</h2>
+
+<p>
+
+Add an AI or creative resource
+that you genuinely recommend.
+
+</p>
+
+<a
+href="#"
+class="resource-link">
+
+VISIT WEBSITE →
+
+</a>
+
+</article>
+
+
+
+<article
+class="resource-card"
+data-type="publishing">
+
+<span class="resource-type">
+PUBLISHING
+</span>
+
+<span class="free-badge">
+FREE
+</span>
+
+<div class="resource-icon">
+📚
+</div>
+
+<h2>
+YOUR PUBLISHING RESOURCE
+</h2>
+
+<p>
+
+Add a publishing website,
+platform or useful guide here.
+
+</p>
+
+<a
+href="#"
+class="resource-link">
+
+VISIT WEBSITE →
+
+</a>
+
+</article>
+
+
+
+</div>
+
+
+
+<div class="resource-notice">
+
+<strong>
+DARKARC'S RESOURCE RULE
+</strong>
+
+<p>
+
+We recommend resources because we believe
+they are useful — not because they are expensive.
+If a resource is free and genuinely helpful,
+DarkArc can link to it. If a company later offers
+a partnership or affiliate arrangement, it can be
+considered separately.
+
+</p>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+
+<div class="footer-brand">
+
+<div class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</div>
+
+<p>
+Create. Write. Discover.
+</p>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 DarkArc Studios.
+All rights reserved.
+
+</div>
+
+
+</footer>
+
+
+
+<script>
+
+const search =
+document.getElementById(
+"resourceSearch"
+);
+
+const cards =
+document.querySelectorAll(
+".resource-card"
+);
+
+const filters =
+document.querySelectorAll(
+".resource-filter"
+);
+
+
+let activeFilter = "all";
+
+
+function updateResources() {
+
+    const searchTerm =
+        search.value
+        .toLowerCase()
+        .trim();
+
+
+    cards.forEach(
+        function(card) {
+
+            const text =
+                card.innerText
+                .toLowerCase();
+
+            const type =
+                card.dataset.type;
+
+
+            const matchesSearch =
+                text.includes(searchTerm);
+
+
+            const matchesFilter =
+                activeFilter === "all"
+                ||
+                type === activeFilter;
+
+
+            if (
+                matchesSearch
+                &&
+                matchesFilter
+            ) {
+
+                card.style.display =
+                    "";
+
+            } else {
+
+                card.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+search.addEventListener(
+"input",
+updateResources
+);
+
+
+filters.forEach(
+function(filter) {
+
+    filter.addEventListener(
+        "click",
+        function() {
+
+            filters.forEach(
+                function(item) {
+
+                    item.classList.remove(
+                        "active"
+                    );
+
+                }
+            );
+
+
+            filter.classList.add(
+                "active"
+            );
+
+
+            activeFilter =
+                filter.dataset.filter;
+
+
+            updateResources();
+
+        }
+    );
+
+});
+
+</script>
+
+
+</body>
+
+</html>

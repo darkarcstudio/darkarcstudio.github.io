@@ -1,0 +1,428 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Story Title — DarkArc Studios</title>
+
+<meta name="description" content="Discover this story from DarkArc Studios.">
+
+<link rel="stylesheet" href="../../css/style.css">
+
+<style>
+
+.story-page {
+    padding: 130px 7vw 100px;
+}
+
+.story-hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.story-cover {
+    height: 540px;
+    border: 1px solid var(--line);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 60% 30%,
+            rgba(199,125,255,.32),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 30% 80%,
+            rgba(70,40,160,.30),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #0b0715,
+            #1a0c29
+        );
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.55),
+        0 0 45px rgba(155,77,255,.08);
+}
+
+.story-cover::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+
+    background: rgba(180,100,255,.12);
+    filter: blur(20px);
+}
+
+.cover-placeholder {
+    position: relative;
+    z-index: 2;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,.55);
+}
+
+.story-details .story-format {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border: 1px solid var(--purple);
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.story-details h1 {
+    margin-top: 22px;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(40px, 5vw, 75px);
+    line-height: .95;
+    letter-spacing: -3px;
+}
+
+.story-details h1 span {
+    color: var(--purple2);
+
+    text-shadow:
+        0 0 25px rgba(155,77,255,.35);
+}
+
+.story-description {
+    max-width: 650px;
+    margin-top: 27px;
+
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.story-meta span {
+    padding: 7px 10px;
+
+    border: 1px solid var(--line);
+
+    color: #918b9e;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.story-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.story-content {
+    max-width: 950px;
+    margin: 100px auto 0;
+
+    border-top: 1px solid var(--line);
+    padding-top: 70px;
+}
+
+.story-content h2 {
+    font-family: "Orbitron", sans-serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.story-content p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 800px;
+}
+
+.chapter-list {
+    margin-top: 40px;
+    display: grid;
+    gap: 10px;
+}
+
+.chapter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 20px;
+
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.015);
+
+    transition: .25s ease;
+}
+
+.chapter:hover {
+    border-color: var(--purple);
+    background: rgba(155,77,255,.06);
+}
+
+.chapter-number {
+    color: var(--purple2);
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+}
+
+.chapter-title {
+    flex: 1;
+    margin-left: 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.chapter-status {
+    color: #77717f;
+    font-size: 9px;
+}
+
+@media(max-width:850px) {
+
+    .story-hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .story-cover {
+        width: min(380px, 100%);
+        height: 520px;
+        margin: auto;
+    }
+
+    .story-details {
+        text-align: center;
+    }
+
+    .story-meta,
+    .story-actions {
+        justify-content: center;
+    }
+
+    .story-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+<a href="../../index.html" class="logo">
+<span class="logo-mark">D</span>
+<span class="logo-text">
+DARKARC <small>STUDIOS</small>
+</span>
+</a>
+
+<nav class="main-nav">
+<a href="../../stories/index.html">Stories</a>
+<a href="../../guides/index.html">Write</a>
+<a href="../../resources/index.html">Resources</a>
+<a href="../../tools/index.html">Tools</a>
+</nav>
+
+<a href="../../index.html" class="header-button">
+Home
+</a>
+
+</header>
+
+
+<main>
+
+<section class="story-page">
+
+<div class="story-hero">
+
+<div class="story-cover">
+
+<div class="cover-placeholder">
+YOUR COVER ART
+</div>
+
+</div>
+
+
+<div class="story-details">
+
+<div class="story-format">
+NOVEL
+</div>
+
+<h1>
+YOUR<br>
+<span>STORY.</span>
+</h1>
+
+<p class="story-description">
+
+This is where the official synopsis of your story
+will appear. We'll replace this placeholder with
+your actual story information.
+
+</p>
+
+
+<div class="story-meta">
+
+<span>YOUR GENRE</span>
+<span>YOUR STATUS</span>
+<span>2026</span>
+
+</div>
+
+
+<div class="story-actions">
+
+<a href="#" class="primary-button">
+READ ONLINE →
+</a>
+
+<a href="#" class="secondary-button">
+DOWNLOAD
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<section class="story-content">
+
+<div class="section-label">
+ABOUT THE STORY
+</div>
+
+<h2>
+THE STORY
+</h2>
+
+<p>
+
+Your detailed story description, author notes,
+content information and other details will go here.
+
+</p>
+
+
+<h2 style="margin-top:70px;">
+CHAPTERS
+</h2>
+
+<div class="chapter-list">
+
+<a href="#" class="chapter">
+
+<span class="chapter-number">
+01
+</span>
+
+<span class="chapter-title">
+Chapter One — Coming Soon
+</span>
+
+<span class="chapter-status">
+READ →
+</span>
+
+</a>
+
+
+<a href="#" class="chapter">
+
+<span class="chapter-number">
+02
+</span>
+
+<span class="chapter-title">
+Chapter Two — Coming Soon
+</span>
+
+<span class="chapter-status">
+READ →
+</span>
+
+</a>
+
+
+<a href="#" class="chapter">
+
+<span class="chapter-number">
+03
+</span>
+
+<span class="chapter-title">
+Chapter Three — Coming Soon
+</span>
+
+<span class="chapter-status">
+READ →
+</span>
+
+</a>
+
+</div>
+
+</section>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="footer-brand">
+
+<div class="logo-text">
+DARKARC <small>STUDIOS</small>
+</div>
+
+<p>
+Create. Write. Discover.
+</p>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 DarkArc Studios. All rights reserved.
+</div>
+
+</footer>
+
+</body>
+</html>

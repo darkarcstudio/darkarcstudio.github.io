@@ -1,0 +1,384 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search — DarkArc Studios</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.search-page {
+    padding: 150px 7vw 100px;
+    min-height: 80vh;
+}
+
+.search-page h1 {
+    margin-top: 20px;
+    font-family: "Orbitron", sans-serif;
+    font-size: clamp(45px, 7vw, 90px);
+    line-height: .9;
+    letter-spacing: -4px;
+}
+
+.search-page h1 span {
+    color: var(--purple2);
+    text-shadow: 0 0 25px rgba(155,77,255,.4);
+}
+
+.search-box {
+    display: flex;
+    max-width: 1000px;
+    margin-top: 45px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.search-box button {
+    padding: 0 28px;
+    border: none;
+    background: linear-gradient(135deg,#8d3dff,#bd59ff);
+    color: white;
+    font-family: "Orbitron", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#searchInfo {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.results {
+    max-width: 1000px;
+    margin-top: 30px;
+    display: grid;
+    gap: 12px;
+}
+
+.result {
+    display: block;
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.015);
+    transition: .25s;
+}
+
+.result:hover {
+    border-color: var(--purple);
+    transform: translateX(5px);
+}
+
+.result-type {
+    color: var(--purple2);
+    font-family: "Orbitron", sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.result h2 {
+    margin-top: 7px;
+    font-family: "Orbitron", sans-serif;
+    font-size: 17px;
+}
+
+.result p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .search-page {
+        padding: 120px 20px 70px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+<a href="../index.html" class="logo">
+<span class="logo-mark">D</span>
+<span class="logo-text">
+DARKARC
+<small>STUDIOS</small>
+</span>
+</a>
+
+<nav class="main-nav">
+<a href="../stories/index.html">Stories</a>
+<a href="../guides/index.html">Write</a>
+<a href="../earn/index.html">Earn</a>
+<a href="../resources/index.html">Resources</a>
+<a href="../tools/index.html">Tools</a>
+</nav>
+
+<a href="../index.html" class="header-button">Home</a>
+
+</header>
+
+<main>
+
+<section class="search-page">
+
+<div class="section-label">DARKARC SEARCH</div>
+
+<h1>
+FIND<br>
+<span>YOUR WORLD.</span>
+</h1>
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="search"
+placeholder="Search stories, writing, money, resources, tools..."
+autocomplete="off">
+
+<button onclick="searchSite()">SEARCH</button>
+
+</div>
+
+<div id="searchInfo">
+Search across DarkArc Studios.
+</div>
+
+<div id="results" class="results"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="footer-brand">
+
+<div class="logo-text">
+DARKARC
+<small>STUDIOS</small>
+</div>
+
+<p>Create. Write. Discover.</p>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 DarkArc Studios. All rights reserved.
+</div>
+
+</footer>
+
+<script>
+
+const pages = [
+
+{
+title: "Stories",
+type: "STORIES",
+url: "../stories/index.html",
+description: "Explore novels, light novels, short stories, screenplays, manga and other creative works.",
+keywords: "stories novels books fiction light novel screenplay manga documentary poetry"
+},
+
+{
+title: "Writer's Room",
+type: "WRITE",
+url: "../guides/index.html",
+description: "Learn how to write novels, screenplays, light novels, short stories, documentaries and more.",
+keywords: "write writing writer novel screenplay light novel short story documentary manga"
+},
+
+{
+title: "Earn Money Writing",
+type: "EARN",
+url: "../earn/index.html",
+description: "Explore ways writers can turn their skills and creative work into income.",
+keywords: "money earn income writing freelance author publishing career"
+},
+
+{
+title: "Free Resources",
+type: "RESOURCES",
+url: "../resources/index.html",
+description: "A curated collection of useful free websites and resources for writers and creators.",
+keywords: "free resources websites writing ai publishing research"
+},
+
+{
+title: "Creator Tools",
+type: "TOOLS",
+url: "../tools/index.html",
+description: "Free DarkArc tools for story ideas, characters, prompts, names, word counting and genre mixing.",
+keywords: "tools character generator story idea prompt name generator word counter genre"
+},
+
+{
+title: "How to Write a Novel",
+type: "WRITE",
+url: "../guides/index.html",
+description: "Learn novel structure, characters, chapters, plot, pacing and storytelling.",
+keywords: "novel book fiction chapters plot characters structure"
+
+},
+
+{
+title: "How to Write a Screenplay",
+type: "WRITE",
+url: "../guides/index.html",
+description: "Learn screenplay structure, scenes, dialogue and visual storytelling.",
+keywords: "screenplay script film movie scenes dialogue"
+
+},
+
+{
+title: "How to Become a Writer",
+type: "WRITE",
+url: "../guides/index.html",
+description: "Learn the fundamentals of becoming a writer and developing your craft.",
+keywords: "become writer author beginner writing career"
+
+}
+
+];
+
+function searchSite() {
+
+    const input =
+        document.getElementById("searchInput");
+
+    const results =
+        document.getElementById("results");
+
+    const info =
+        document.getElementById("searchInfo");
+
+    const query =
+        input.value.toLowerCase().trim();
+
+    results.innerHTML = "";
+
+    if (!query) {
+
+        info.textContent =
+            "Search across DarkArc Studios.";
+
+        return;
+
+    }
+
+    const words =
+        query.split(/\s+/);
+
+    const matches =
+        pages.filter(page => {
+
+            const text =
+                (
+                    page.title +
+                    " " +
+                    page.type +
+                    " " +
+                    page.description +
+                    " " +
+                    page.keywords
+                ).toLowerCase();
+
+            return words.every(
+                word => text.includes(word)
+            );
+
+        });
+
+    info.textContent =
+        matches.length +
+        (matches.length === 1
+            ? " result found"
+            : " results found");
+
+    matches.forEach(page => {
+
+        const item =
+            document.createElement("a");
+
+        item.className = "result";
+
+        item.href = page.url;
+
+        item.innerHTML = `
+            <div class="result-type">
+                ${page.type}
+            </div>
+
+            <h2>
+                ${page.title}
+            </h2>
+
+            <p>
+                ${page.description}
+            </p>
+        `;
+
+        results.appendChild(item);
+
+    });
+
+    if (matches.length === 0) {
+
+        results.innerHTML = `
+            <div class="result">
+                <div class="result-type">
+                    NO RESULTS
+                </div>
+
+                <h2>
+                    Nothing found yet.
+                </h2>
+
+                <p>
+                    Try searching for novel,
+                    screenplay, writing, money,
+                    resources or tools.
+                </p>
+            </div>
+        `;
+
+    }
+
+}
+
+document
+.getElementById("searchInput")
+.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        searchSite();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

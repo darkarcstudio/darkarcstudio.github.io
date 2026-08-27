@@ -1,0 +1,907 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Free Writing Tools — DarkArc Studios</title>
+
+<meta name="description"
+content="Free writing tools for authors and creators including story ideas, character generators, writing prompts and word counting.">
+
+<link rel="stylesheet"
+href="../css/style.css">
+
+<style>
+
+.tools-page {
+    padding: 145px 5vw 100px;
+}
+
+.tools-intro {
+    max-width: 850px;
+    margin-bottom: 60px;
+}
+
+.tools-intro h1 {
+    margin-top: 18px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: clamp(42px, 6vw, 80px);
+
+    line-height: .94;
+
+    letter-spacing: -3px;
+}
+
+.tools-intro h1 span {
+    color: var(--purple2);
+
+    text-shadow:
+        0 0 25px rgba(155,77,255,.35);
+}
+
+.tools-intro p {
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+}
+
+
+/* TOOL GRID */
+
+.tool-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+
+}
+
+
+.tool {
+
+    position: relative;
+
+    padding: 32px;
+
+    min-height: 330px;
+
+    border: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(155,77,255,.055),
+            rgba(255,255,255,.01)
+        );
+
+    overflow: hidden;
+
+}
+
+
+.tool:hover {
+
+    border-color:
+        rgba(199,125,255,.55);
+
+}
+
+
+.tool-number {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 25px;
+
+    color:
+        rgba(199,125,255,.25);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+}
+
+
+.tool-icon {
+
+    font-size: 28px;
+
+    color: var(--purple2);
+
+    text-shadow:
+        0 0 18px rgba(155,77,255,.65);
+
+}
+
+
+.tool h2 {
+
+    margin-top: 15px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 18px;
+
+}
+
+
+.tool-description {
+
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* BUTTON */
+
+.tool-button {
+
+    margin-top: 20px;
+
+    padding: 11px 17px;
+
+    border: 1px solid var(--purple);
+
+    background:
+        rgba(155,77,255,.08);
+
+    color: var(--purple2);
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    transition: .2s ease;
+
+}
+
+
+.tool-button:hover {
+
+    background:
+        rgba(155,77,255,.18);
+
+    box-shadow:
+        0 0 20px rgba(155,77,255,.15);
+
+}
+
+
+/* OUTPUT */
+
+.tool-output {
+
+    margin-top: 18px;
+
+    min-height: 65px;
+
+    padding: 15px;
+
+    border: 1px solid rgba(255,255,255,.07);
+
+    background:
+        rgba(0,0,0,.22);
+
+    color: #d7d1df;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* WORD COUNTER */
+
+.word-input {
+
+    width: 100%;
+
+    height: 110px;
+
+    resize: vertical;
+
+    margin-top: 18px;
+
+    padding: 13px;
+
+    border: 1px solid var(--line);
+
+    background: #07070a;
+
+    color: white;
+
+    outline: none;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+}
+
+
+.word-input:focus {
+
+    border-color:
+        var(--purple);
+
+}
+
+
+.word-count {
+
+    margin-top: 10px;
+
+    color: var(--purple2);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+}
+
+
+@media(max-width:750px) {
+
+    .tool-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tools-page {
+
+        padding:
+            120px 20px 70px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+
+<a href="../index.html"
+class="logo">
+
+<span class="logo-mark">
+D
+</span>
+
+<span class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</span>
+
+</a>
+
+
+<nav class="main-nav">
+
+<a href="../stories/index.html">
+Stories
+</a>
+
+<a href="../guides/index.html">
+Write
+</a>
+
+<a href="../earn/index.html">
+Earn
+</a>
+
+<a href="../resources/index.html">
+Resources
+</a>
+
+<a href="../tools/index.html">
+Tools
+</a>
+
+</nav>
+
+
+<a href="../index.html"
+class="header-button">
+
+Home
+
+</a>
+
+
+</header>
+
+
+
+<main>
+
+
+<section class="tools-page">
+
+
+<div class="tools-intro">
+
+<div class="section-label">
+DARKARC CREATOR TOOLS
+</div>
+
+
+<h1>
+
+CREATE<br>
+
+<span>WITHOUT LIMITS.</span>
+
+</h1>
+
+
+<p>
+
+Simple creative tools for writers.
+Everything on this page runs directly
+in your browser. No account. No credits.
+No subscription.
+
+</p>
+
+</div>
+
+
+
+<div class="tool-grid">
+
+
+<!-- STORY IDEA -->
+
+<div class="tool">
+
+<span class="tool-number">
+01
+</span>
+
+<div class="tool-icon">
+✦
+</div>
+
+<h2>
+STORY IDEA
+</h2>
+
+<p class="tool-description">
+Need an idea? Generate a random
+story concept.
+</p>
+
+<button
+class="tool-button"
+onclick="generateStory()">
+
+GENERATE IDEA
+
+</button>
+
+<div
+class="tool-output"
+id="storyOutput">
+
+Your next story could begin here...
+
+</div>
+
+</div>
+
+
+
+<!-- CHARACTER -->
+
+<div class="tool">
+
+<span class="tool-number">
+02
+</span>
+
+<div class="tool-icon">
+◇
+</div>
+
+<h2>
+CHARACTER GENERATOR
+</h2>
+
+<p class="tool-description">
+Create a random character
+starting point.
+</p>
+
+<button
+class="tool-button"
+onclick="generateCharacter()">
+
+CREATE CHARACTER
+
+</button>
+
+<div
+class="tool-output"
+id="characterOutput">
+
+Your character is waiting...
+
+</div>
+
+</div>
+
+
+
+<!-- PROMPT -->
+
+<div class="tool">
+
+<span class="tool-number">
+03
+</span>
+
+<div class="tool-icon">
+✎
+</div>
+
+<h2>
+WRITING PROMPT
+</h2>
+
+<p class="tool-description">
+Get a random prompt when
+your creativity gets stuck.
+</p>
+
+<button
+class="tool-button"
+onclick="generatePrompt()">
+
+NEW PROMPT
+
+</button>
+
+<div
+class="tool-output"
+id="promptOutput">
+
+Your prompt awaits...
+
+</div>
+
+</div>
+
+
+
+<!-- NAME -->
+
+<div class="tool">
+
+<span class="tool-number">
+04
+</span>
+
+<div class="tool-icon">
+A
+</div>
+
+<h2>
+NAME GENERATOR
+</h2>
+
+<p class="tool-description">
+Generate a fictional character
+name instantly.
+</p>
+
+<button
+class="tool-button"
+onclick="generateName()">
+
+GENERATE NAME
+
+</button>
+
+<div
+class="tool-output"
+id="nameOutput">
+
+A name will appear here...
+
+</div>
+
+</div>
+
+
+
+<!-- WORD COUNTER -->
+
+<div class="tool">
+
+<span class="tool-number">
+05
+</span>
+
+<div class="tool-icon">
+#
+</div>
+
+<h2>
+WORD COUNTER
+</h2>
+
+<p class="tool-description">
+Count words and characters
+while you write.
+</p>
+
+
+<textarea
+class="word-input"
+id="wordInput"
+placeholder="Paste or write something here...">
+</textarea>
+
+
+<div
+class="word-count"
+id="wordCount">
+
+0 WORDS · 0 CHARACTERS
+
+</div>
+
+</div>
+
+
+
+<!-- RANDOM GENRE -->
+
+<div class="tool">
+
+<span class="tool-number">
+06
+</span>
+
+<div class="tool-icon">
+◈
+</div>
+
+<h2>
+GENRE MIXER
+</h2>
+
+<p class="tool-description">
+Combine unexpected genres
+to create unusual concepts.
+</p>
+
+<button
+class="tool-button"
+onclick="generateGenre()">
+
+MIX GENRES
+
+</button>
+
+<div
+class="tool-output"
+id="genreOutput">
+
+Try something unexpected...
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+
+<div class="footer-brand">
+
+<div class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</div>
+
+<p>
+Create. Write. Discover.
+</p>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 DarkArc Studios.
+All rights reserved.
+
+</div>
+
+
+</footer>
+
+
+
+<script>
+
+
+const storyStarts = [
+
+"A forgotten city suddenly appears on every map in the world.",
+
+"A writer discovers that everything they write becomes real.",
+
+"A teenager receives a letter from their future self.",
+
+"Every person in a city loses the ability to lie.",
+
+"An abandoned train arrives at a station that doesn't exist.",
+
+"A detective realizes their latest case is about themselves.",
+
+"A mysterious door appears in someone's bedroom every midnight.",
+
+"Humanity receives a message from something living beneath the ocean."
+
+];
+
+
+const characters = [
+
+"A brilliant but paranoid scientist who trusts nobody.",
+
+"A cheerful thief who secretly wants to become a hero.",
+
+"A quiet student who remembers events that haven't happened yet.",
+
+"A retired soldier who is terrified of becoming violent again.",
+
+"A famous author who has never actually written their own books.",
+
+"A detective who can hear the final thoughts of the dead.",
+
+"A runaway prince hiding among ordinary people.",
+
+"A filmmaker who discovers their camera can record the future."
+
+];
+
+
+const prompts = [
+
+"Write a scene where two enemies are forced to protect each other.",
+
+"Write about someone receiving a message from a person who died years ago.",
+
+"Describe a world where memories can be bought and sold.",
+
+"Write the final conversation between two characters who know they will never meet again.",
+
+"Write a scene where a character discovers their greatest fear is actually protecting them.",
+
+"Begin a story with the sentence: 'Nobody noticed the moon had disappeared.'",
+
+"Write about a character who finds a photograph of themselves taken tomorrow."
+
+];
+
+
+const firstNames = [
+
+"Akira",
+"Mika",
+"Ren",
+"Kael",
+"Aria",
+"Rin",
+"Yuna",
+"Kai",
+"Rei",
+"Nova",
+"Emi",
+"Lucian"
+
+];
+
+
+const lastNames = [
+
+"Moriyama",
+"Aizawa",
+"Kurosawa",
+"Hayashi",
+"Takeda",
+"Fujimoto",
+"Shirogane",
+"Arakawa",
+"Yamamoto",
+"Kisaragi"
+
+];
+
+
+const genres = [
+
+"Fantasy + Mystery",
+
+"Horror + Romance",
+
+"Sci-Fi + Thriller",
+
+"Superhero + Drama",
+
+"Fantasy + Horror",
+
+"Mystery + Comedy",
+
+"Cyberpunk + Romance",
+
+"Historical + Supernatural",
+
+"Adventure + Psychological"
+
+];
+
+
+function randomItem(array) {
+
+    return array[
+        Math.floor(
+            Math.random() * array.length
+        )
+    ];
+
+}
+
+
+function generateStory() {
+
+    document.getElementById(
+        "storyOutput"
+    ).textContent =
+        randomItem(storyStarts);
+
+}
+
+
+function generateCharacter() {
+
+    document.getElementById(
+        "characterOutput"
+    ).textContent =
+        randomItem(characters);
+
+}
+
+
+function generatePrompt() {
+
+    document.getElementById(
+        "promptOutput"
+    ).textContent =
+        randomItem(prompts);
+
+}
+
+
+function generateName() {
+
+    document.getElementById(
+        "nameOutput"
+    ).textContent =
+        randomItem(firstNames)
+        + " "
+        + randomItem(lastNames);
+
+}
+
+
+function generateGenre() {
+
+    document.getElementById(
+        "genreOutput"
+    ).textContent =
+        randomItem(genres);
+
+}
+
+
+const wordInput =
+document.getElementById(
+    "wordInput"
+);
+
+
+wordInput.addEventListener(
+    "input",
+    function() {
+
+        const text =
+            wordInput.value.trim();
+
+        const words =
+            text === ""
+            ? 0
+            : text.split(/\s+/).length;
+
+        const characters =
+            wordInput.value.length;
+
+        document.getElementById(
+            "wordCount"
+        ).textContent =
+            words
+            + " WORDS · "
+            + characters
+            + " CHARACTERS";
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

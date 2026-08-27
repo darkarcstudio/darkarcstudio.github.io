@@ -1,0 +1,807 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Write — DarkArc Studios</title>
+
+<meta name="description"
+content="Learn how to write novels, light novels, screenplays, short stories, documentaries, TV scripts, manga and more.">
+
+<link rel="stylesheet"
+href="../css/style.css">
+
+<style>
+
+.write-page {
+    padding: 145px 5vw 100px;
+}
+
+.write-intro {
+    max-width: 850px;
+    margin-bottom: 60px;
+}
+
+.write-intro h1 {
+    margin-top: 18px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: clamp(45px, 6vw, 82px);
+
+    line-height: .94;
+
+    letter-spacing: -3px;
+}
+
+.write-intro h1 span {
+    color: var(--purple2);
+
+    text-shadow:
+        0 0 25px rgba(155,77,255,.35);
+}
+
+.write-intro p {
+    max-width: 650px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+}
+
+
+/* SEARCH */
+
+.write-search {
+    width: 100%;
+
+    margin-bottom: 45px;
+
+    position: relative;
+}
+
+.write-search input {
+
+    width: 100%;
+
+    padding: 18px 20px;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+
+    outline: none;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition: .25s ease;
+
+}
+
+.write-search input:focus {
+
+    border-color: var(--purple);
+
+    box-shadow:
+        0 0 25px rgba(155,77,255,.12);
+
+}
+
+.write-search input::placeholder {
+    color: #6f6a78;
+}
+
+
+/* CATEGORIES */
+
+.write-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+
+}
+
+.write-card {
+
+    position: relative;
+
+    min-height: 270px;
+
+    padding: 30px;
+
+    border: 1px solid var(--line);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(155,77,255,.045),
+            rgba(255,255,255,.01)
+        );
+
+    overflow: hidden;
+
+    transition: .3s ease;
+
+}
+
+.write-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(199,125,255,.55);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(155,77,255,.10),
+            rgba(255,255,255,.015)
+        );
+
+}
+
+.write-number {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 25px;
+
+    color:
+        rgba(199,125,255,.25);
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 9px;
+
+}
+
+.write-icon {
+
+    color: var(--purple2);
+
+    font-size: 25px;
+
+    text-shadow:
+        0 0 15px rgba(155,77,255,.65);
+
+}
+
+.write-card h2 {
+
+    margin-top: 25px;
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 18px;
+
+}
+
+.write-card p {
+
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    max-width: 320px;
+
+}
+
+.write-card a {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    color: var(--purple2);
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+/* BOTTOM */
+
+.write-bottom {
+
+    margin-top: 100px;
+
+    padding: 60px;
+
+    border: 1px solid var(--line);
+
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(155,77,255,.12),
+            transparent 45%
+        );
+
+}
+
+.write-bottom h2 {
+
+    font-family: "Orbitron", sans-serif;
+
+    font-size: 30px;
+
+}
+
+.write-bottom h2 span {
+
+    color: var(--purple2);
+
+}
+
+.write-bottom p {
+
+    max-width: 650px;
+
+    margin-top: 15px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+@media(max-width:1000px) {
+
+    .write-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media(max-width:650px) {
+
+    .write-page {
+
+        padding:
+            120px 20px 70px;
+
+    }
+
+    .write-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .write-bottom {
+
+        padding: 35px 25px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+
+<a href="../index.html"
+class="logo">
+
+<span class="logo-mark">
+D
+</span>
+
+<span class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</span>
+
+</a>
+
+
+<nav class="main-nav">
+
+<a href="../stories/index.html">
+Stories
+</a>
+
+<a href="../guides/index.html">
+Write
+</a>
+
+<a href="../earn/index.html">
+Earn
+</a>
+
+<a href="../resources/index.html">
+Resources
+</a>
+
+<a href="../tools/index.html">
+Tools
+</a>
+
+</nav>
+
+
+<a href="../index.html"
+class="header-button">
+
+Home
+
+</a>
+
+
+</header>
+
+
+
+<main>
+
+
+<section class="write-page">
+
+
+<div class="write-intro">
+
+<div class="section-label">
+DARKARC WRITER'S ROOM
+</div>
+
+
+<h1>
+
+LEARN<br>
+
+<span>TO WRITE.</span>
+
+</h1>
+
+
+<p>
+
+Whether you're writing your first short story,
+planning a novel, formatting a screenplay,
+creating a documentary or developing a series —
+start here.
+
+</p>
+
+</div>
+
+
+
+<div class="write-search">
+
+<input
+
+type="search"
+
+id="guideSearch"
+
+placeholder="Search writing guides..."
+
+autocomplete="off">
+
+</div>
+
+
+
+<div class="write-grid"
+id="guideGrid">
+
+
+<article class="write-card">
+
+<span class="write-number">
+01
+</span>
+
+<div class="write-icon">
+📖
+</div>
+
+<h2>
+NOVEL
+</h2>
+
+<p>
+Learn how to develop characters,
+structure chapters, build tension
+and write a complete novel.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+02
+</span>
+
+<div class="write-icon">
+✦
+</div>
+
+<h2>
+LIGHT NOVEL
+</h2>
+
+<p>
+Explore light-novel structure,
+narrative style, characters,
+chapters and presentation.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+03
+</span>
+
+<div class="write-icon">
+🎬
+</div>
+
+<h2>
+SCREENPLAY
+</h2>
+
+<p>
+Learn screenplay structure,
+scene formatting, dialogue,
+visual storytelling and pacing.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+04
+</span>
+
+<div class="write-icon">
+📺
+</div>
+
+<h2>
+TV / SERIES
+</h2>
+
+<p>
+Learn how episodes work,
+series structure, characters,
+arcs and season planning.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+05
+</span>
+
+<div class="write-icon">
+⚡
+</div>
+
+<h2>
+SHORT STORY
+</h2>
+
+<p>
+Learn how to create compelling
+stories when you have limited
+space and time.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+06
+</span>
+
+<div class="write-icon">
+🎨
+</div>
+
+<h2>
+MANGA / COMIC
+</h2>
+
+<p>
+Learn panel planning,
+visual storytelling, dialogue
+and comic scripting.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+07
+</span>
+
+<div class="write-icon">
+🎙
+</div>
+
+<h2>
+DOCUMENTARY
+</h2>
+
+<p>
+Learn documentary research,
+structure, narration,
+interviews and scripting.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+08
+</span>
+
+<div class="write-icon">
+🎭
+</div>
+
+<h2>
+STAGE PLAY
+</h2>
+
+<p>
+Explore theatrical structure,
+dialogue, scenes, characters
+and stage directions.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+
+<article class="write-card">
+
+<span class="write-number">
+09
+</span>
+
+<div class="write-icon">
+📝
+</div>
+
+<h2>
+POETRY
+</h2>
+
+<p>
+Explore poetic forms,
+imagery, rhythm, voice
+and creative expression.
+</p>
+
+<a href="#">
+EXPLORE GUIDE →
+</a>
+
+</article>
+
+
+</div>
+
+
+
+<section class="write-bottom">
+
+<h2>
+
+DON'T KNOW
+<span>
+WHERE TO START?
+</span>
+
+</h2>
+
+<p>
+
+Start with the basics. Learn how stories work,
+how writers develop ideas, and how to turn a
+concept into something people can actually read.
+
+</p>
+
+<a href="#"
+class="primary-button"
+style="margin-top:25px;">
+
+START HERE →
+
+</a>
+
+</section>
+
+
+</section>
+
+
+</main>
+
+
+
+<footer>
+
+
+<div class="footer-brand">
+
+<div class="logo-text">
+
+DARKARC
+
+<small>
+STUDIOS
+</small>
+
+</div>
+
+<p>
+Create. Write. Discover.
+</p>
+
+</div>
+
+
+<div class="footer-bottom">
+
+© 2026 DarkArc Studios.
+All rights reserved.
+
+</div>
+
+
+</footer>
+
+
+
+<script>
+
+const search =
+document.getElementById(
+"guideSearch"
+);
+
+const cards =
+document.querySelectorAll(
+".write-card"
+);
+
+
+search.addEventListener(
+"input",
+function() {
+
+    const term =
+        search.value
+        .toLowerCase()
+        .trim();
+
+    cards.forEach(
+        function(card) {
+
+            const text =
+                card.innerText
+                .toLowerCase();
+
+            if (
+                text.includes(term)
+            ) {
+
+                card.style.display =
+                    "";
+
+            } else {
+
+                card.style.display =
+                    "none";
+
+            }
+
+        }
+    );
+
+});
+
+</script>
+
+
+</body>
+
+</html>
