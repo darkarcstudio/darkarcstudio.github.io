@@ -364,6 +364,140 @@ DARKARC
 
 </footer>
 
+<!-- darkarc-mobile-navigation -->
+<script>
+(function () {
+
+    const header = document.querySelector(".site-header");
+    const nav = document.querySelector(".main-nav");
+
+    if (!header || !nav) return;
+
+    let button = document.getElementById("mobileMenuButton");
+    let menu = document.getElementById("mobileMenu");
+
+    /* Create mobile button if this page doesn't have one */
+    if (!button) {
+
+        button = document.createElement("button");
+
+        button.className = "mobile-menu-button";
+        button.id = "mobileMenuButton";
+
+        button.setAttribute("aria-label", "Open navigation");
+        button.setAttribute("aria-expanded", "false");
+
+        button.innerHTML =
+            "<span></span>" +
+            "<span></span>" +
+            "<span></span>";
+
+        header.appendChild(button);
+    }
+
+    /* Create mobile menu if this page doesn't have one */
+    if (!menu) {
+
+        menu = document.createElement("div");
+
+        menu.className = "mobile-menu";
+        menu.id = "mobileMenu";
+
+        const inner = document.createElement("div");
+
+        inner.className = "mobile-menu-inner";
+
+        const label = document.createElement("div");
+
+        label.className = "mobile-menu-label";
+        label.textContent = "DARKARC NAVIGATION";
+
+        inner.appendChild(label);
+
+        const links = nav.querySelectorAll("a");
+
+        links.forEach(function (originalLink, index) {
+
+            const link = document.createElement("a");
+
+            link.href = originalLink.href;
+
+            const number = document.createElement("span");
+
+            number.textContent =
+                String(index + 1).padStart(2, "0");
+
+            link.appendChild(number);
+
+            link.appendChild(
+                document.createTextNode(
+                    originalLink.textContent.trim()
+                )
+            );
+
+            inner.appendChild(link);
+
+        });
+
+        menu.appendChild(inner);
+
+        header.insertAdjacentElement(
+            "afterend",
+            menu
+        );
+    }
+
+    /* Prevent duplicate event handlers */
+    if (button.dataset.darkarcReady === "true") return;
+
+    button.dataset.darkarcReady = "true";
+
+    button.addEventListener("click", function () {
+
+        const open =
+            menu.classList.toggle("open");
+
+        button.classList.toggle("open");
+
+        button.setAttribute(
+            "aria-expanded",
+            open ? "true" : "false"
+        );
+
+        button.setAttribute(
+            "aria-label",
+            open
+                ? "Close navigation"
+                : "Open navigation"
+        );
+
+        document.body.style.overflow =
+            open ? "hidden" : "";
+
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            menu.classList.remove("open");
+
+            button.classList.remove("open");
+
+            button.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            document.body.style.overflow = "";
+
+        });
+
+    });
+
+})();
+</script>
 </body>
 
 </html>
+
