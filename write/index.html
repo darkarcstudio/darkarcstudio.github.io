@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Write — DarkArc Studios</title>
+    <meta name="description" content="Write, create and develop stories with DarkArc Studios.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .write-page {
+            min-height: 100vh;
+            padding: 150px 9vw 110px;
+        }
+
+        .write-hero {
+            max-width: 900px;
+        }
+
+        .write-hero h1 {
+            margin-top: 25px;
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(48px, 7vw, 100px);
+            line-height: .92;
+            letter-spacing: -4px;
+        }
+
+        .write-hero h1 span {
+            color: var(--purple2);
+            text-shadow: 0 0 25px rgba(155,77,255,.4);
+        }
+
+        .write-hero p {
+            max-width: 650px;
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .write-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            margin-top: 70px;
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
+
+        .write-card {
+            min-height: 280px;
+            padding: 40px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(
+                135deg,
+                rgba(155,77,255,.06),
+                transparent 60%
+            );
+            transition: .3s ease;
+        }
+
+        .write-card:hover {
+            background: linear-gradient(
+                135deg,
+                rgba(155,77,255,.12),
+                rgba(255,79,216,.03)
+            );
+        }
+
+        .write-number {
+            color: rgba(199,125,255,.35);
+            font-family: "Orbitron", sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .write-card h2 {
+            margin-top: 55px;
+            font-family: "Orbitron", sans-serif;
+            font-size: 25px;
+        }
+
+        .write-card p {
+            max-width: 450px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .write-status {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            color: var(--purple2);
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 800px) {
+            .write-page {
+                padding: 125px 25px 90px;
+            }
+
+            .write-grid {
+                grid-template-columns: 1fr;
+                margin-top: 50px;
+            }
+
+            .write-card {
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="../index.html" class="logo">
+        <div class="logo-mark">D</div>
+
+        <div class="logo-text">
+            DARKARC
+            <small>STUDIOS</small>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../stories/">Stories</a>
+        <a href="./">Write</a>
+        <a href="../guides/">Guides</a>
+        <a href="../earn/">Earn</a>
+        <a href="../resources/">Resources</a>
+        <a href="../tools/">Tools</a>
+        <a href="../search/">Search</a>
+    </nav>
+
+    <a href="../search/" class="header-button">
+        SEARCH
+    </a>
+
+</header>
+
+<main class="write-page">
+
+    <section class="write-hero">
+
+        <div class="section-label">
+            DARKARC WRITER'S HUB
+        </div>
+
+        <h1>
+            CREATE<br>
+            <span>YOUR STORY.</span>
+        </h1>
+
+        <p>
+            A place to develop ideas, learn the craft, build stories
+            and eventually bring your work into the DarkArc universe.
+        </p>
+
+    </section>
+
+    <section class="write-grid">
+
+        <article class="write-card">
+            <div class="write-number">01</div>
+
+            <h2>START WRITING</h2>
+
+            <p>
+                Begin with an idea, character, world or story concept.
+                Your writing space will live here.
+            </p>
+
+            <div class="write-status">
+                WORKSPACE
+            </div>
+        </article>
+
+        <article class="write-card">
+            <div class="write-number">02</div>
+
+            <h2>LEARN THE CRAFT</h2>
+
+            <p>
+                Explore DarkArc's writing guides for novels, screenplays,
+                short stories, series, documentaries and more.
+            </p>
+
+            <a class="write-status" href="../guides/">
+                EXPLORE GUIDES
+            </a>
+        </article>
+
+        <article class="write-card">
+            <div class="write-number">03</div>
+
+            <h2>BUILD YOUR WORLD</h2>
+
+            <p>
+                Develop characters, settings, ideas and story concepts
+                before turning them into finished work.
+            </p>
+
+            <div class="write-status">
+                COMING TOOLS
+            </div>
+        </article>
+
+        <article class="write-card">
+            <div class="write-number">04</div>
+
+            <h2>SHARE YOUR WORK</h2>
+
+            <p>
+                A future space for publishing and presenting your
+                completed creative work.
+            </p>
+
+            <div class="write-status">
+                YOUR WORK
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-brand">
+        <div class="logo">
+            <div class="logo-mark">D</div>
+
+            <div class="logo-text">
+                DARKARC
+                <small>STUDIOS</small>
+            </div>
+        </div>
+
+        <p>
+            Stories to discover. Knowledge to learn. Tools to create.
+        </p>
+    </div>
+
+    <div class="footer-links">
+
+        <div>
+            <span>EXPLORE</span>
+            <a href="../stories/">Stories</a>
+            <a href="../guides/">Guides</a>
+            <a href="../resources/">Resources</a>
+        </div>
+
+        <div>
+            <span>CREATE</span>
+            <a href="./">Write</a>
+            <a href="../tools/">Tools</a>
+            <a href="../earn/">Earn</a>
+        </div>
+
+        <div>
+            <span>SITE</span>
+            <a href="../index.html">Home</a>
+            <a href="../search/">Search</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © DarkArc Studios
+    </div>
+
+</footer>
+
+<script>
+(function () {
+
+    const header = document.querySelector(".site-header");
+    const nav = document.querySelector(".main-nav");
+
+    if (!header || !nav) return;
+
+    const button = document.createElement("button");
+
+    button.className = "mobile-menu-button";
+    button.id = "mobileMenuButton";
+    button.setAttribute("aria-label", "Open navigation");
+    button.setAttribute("aria-expanded", "false");
+
+    button.innerHTML =
+        "<span></span><span></span><span></span>";
+
+    header.appendChild(button);
+
+    const menu = document.createElement("div");
+
+    menu.className = "mobile-menu";
+    menu.id = "mobileMenu";
+
+    const inner = document.createElement("div");
+
+    inner.className = "mobile-menu-inner";
+
+    const label = document.createElement("div");
+
+    label.className = "mobile-menu-label";
+    label.textContent = "DARKARC NAVIGATION";
+
+    inner.appendChild(label);
+
+    nav.querySelectorAll("a").forEach(function (originalLink, index) {
+
+        const link = document.createElement("a");
+
+        link.href = originalLink.href;
+
+        const number = document.createElement("span");
+
+        number.textContent =
+            String(index + 1).padStart(2, "0");
+
+        link.appendChild(number);
+
+        link.appendChild(
+            document.createTextNode(
+                originalLink.textContent.trim()
+            )
+        );
+
+        inner.appendChild(link);
+    });
+
+    menu.appendChild(inner);
+
+    header.insertAdjacentElement("afterend", menu);
+
+    button.addEventListener("click", function () {
+
+        const open = menu.classList.toggle("open");
+
+        button.classList.toggle("open");
+
+        button.setAttribute(
+            "aria-expanded",
+            open ? "true" : "false"
+        );
+
+        document.body.style.overflow =
+            open ? "hidden" : "";
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            menu.classList.remove("open");
+            button.classList.remove("open");
+
+            button.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            document.body.style.overflow = "";
+        });
+
+    });
+
+})();
+</script>
+
+</body>
+</html>
