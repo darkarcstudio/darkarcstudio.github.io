@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account — DarkArc Studios</title>
+    <meta name="description" content="Create your DarkArc Studios account.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .account-page {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 120px 25px 80px;
+        }
+
+        .account-box {
+            width: min(500px, 100%);
+            padding: 45px;
+            border: 1px solid var(--line);
+            background:
+                radial-gradient(circle at 90% 0%,
+                    rgba(155,77,255,.12),
+                    transparent 40%),
+                var(--panel);
+        }
+
+        .account-label {
+            color: var(--purple2);
+            font-family: "Orbitron", sans-serif;
+            font-size: 9px;
+            letter-spacing: 4px;
+        }
+
+        .account-box h1 {
+            margin-top: 18px;
+            font-family: "Orbitron", sans-serif;
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        .account-box > p {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .account-form {
+            margin-top: 35px;
+        }
+
+        .account-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa6b5;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .account-form input {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            outline: none;
+            background: rgba(255,255,255,.025);
+            color: white;
+            font: inherit;
+        }
+
+        .account-form input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 18px rgba(155,77,255,.12);
+        }
+
+        .account-submit {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(135deg,#8d3dff,#bd59ff);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .account-links {
+            margin-top: 22px;
+            text-align: center;
+        }
+
+        .account-links a {
+            color: var(--purple2);
+            font-size: 10px;
+        }
+
+        .account-note {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            color: #706b7a;
+            font-size: 11px;
+        }
+
+        @media (max-width: 800px) {
+            .account-box {
+                padding: 32px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="../index.html" class="logo">
+        <div class="logo-mark">D</div>
+
+        <div class="logo-text">
+            DARKARC
+            <small>STUDIOS</small>
+        </div>
+    </a>
+
+    <nav class="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="../stories/">Stories</a>
+        <a href="../write/">Write</a>
+        <a href="../guides/">Guides</a>
+        <a href="../earn/">Earn</a>
+        <a href="../resources/">Resources</a>
+        <a href="../tools/">Tools</a>
+        <a href="../search/">Search</a>
+    </nav>
+
+</header>
+
+<main class="account-page">
+
+    <section class="account-box">
+
+        <div class="account-label">JOIN DARKARC</div>
+
+        <h1>CREATE ACCOUNT</h1>
+
+        <p>
+            Create your account and begin your journey as a
+            reader, creator, or writer.
+        </p>
+
+        <form class="account-form">
+
+            <label for="name">Display Name</label>
+            <input
+                id="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                id="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Create a password"
+                required
+            >
+
+            <label for="confirm-password">Confirm Password</label>
+            <input
+                id="confirm-password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Repeat your password"
+                required
+            >
+
+            <button class="account-submit" type="submit">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <div class="account-links">
+            <a href="./index.html">ALREADY HAVE AN ACCOUNT? LOG IN</a>
+        </div>
+
+        <div class="account-note">
+            Secure account registration will be connected to the
+            DarkArc authentication backend in the next stage.
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+(function () {
+
+    const header = document.querySelector(".site-header");
+    const nav = document.querySelector(".main-nav");
+
+    if (!header || !nav) return;
+
+    const button = document.createElement("button");
+
+    button.className = "mobile-menu-button";
+    button.setAttribute("aria-label", "Open navigation");
+    button.setAttribute("aria-expanded", "false");
+
+    button.innerHTML =
+        "<span></span><span></span><span></span>";
+
+    header.appendChild(button);
+
+    const menu = document.createElement("div");
+    menu.className = "mobile-menu";
+
+    const inner = document.createElement("div");
+    inner.className = "mobile-menu-inner";
+
+    const label = document.createElement("div");
+    label.className = "mobile-menu-label";
+    label.textContent = "DARKARC NAVIGATION";
+
+    inner.appendChild(label);
+
+    nav.querySelectorAll("a").forEach(function (original, index) {
+
+        const link = document.createElement("a");
+        link.href = original.href;
+
+        const number = document.createElement("span");
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        link.appendChild(number);
+        link.appendChild(
+            document.createTextNode(original.textContent.trim())
+        );
+
+        inner.appendChild(link);
+    });
+
+    menu.appendChild(inner);
+    header.insertAdjacentElement("afterend", menu);
+
+    button.addEventListener("click", function () {
+
+        const open = menu.classList.toggle("open");
+
+        button.classList.toggle("open");
+
+        button.setAttribute(
+            "aria-expanded",
+            open ? "true" : "false"
+        );
+
+        document.body.style.overflow =
+            open ? "hidden" : "";
+    });
+
+})();
+</script>
+
+</body>
+</html>
